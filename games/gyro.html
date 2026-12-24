@@ -418,8 +418,8 @@
       <div id="restCount">15</div>
       <div class="rest-hills">🌳🌲🌳🌲🌳</div>
     </div>
-    <button id="restBtn" class="big-btn" type="button">跳過休息，直接繼續比賽！</button>
-    <p class="start-note" id="restNote">想休息就休息，也可以直接跳過繼續挑戰第 4 場</p>
+    <button id="restBtn" class="big-btn hidden" type="button">休息好了，繼續比賽！</button>
+    <p class="start-note" id="restNote">休息倒數結束才能繼續挑戰第 4 場 👀</p>
   </section>
 
   <!-- ============ ENDING ============ -->
@@ -1089,7 +1089,7 @@ function startRest(){
   S.phase = "rest";
   showScreen("screenRest");
   if (!S.muted) music.volume = 0.22; // gentle during rest
-  $("restBtn").classList.remove("hidden");
+  $("restBtn").classList.add("hidden");
   $("restNote").classList.remove("hidden");
   var left = 15;
   $("restCount").textContent = left;
