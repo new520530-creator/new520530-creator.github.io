@@ -754,7 +754,7 @@
     <p>你已經完成 10 關，好厲害！<br>看看遠方，眨眨眼睛，讓眼睛休息一下。</p>
     <div class="rest-count" id="rest-count">20</div>
     <div class="rest-bar"><div id="rest-fill" style="width:100%"></div></div>
-    <button id="rest-skip" class="next-btn" type="button">跳過休息，直接繼續玩 ➜</button>
+    <p class="rest-note">休息倒數結束才能繼續喔 👀</p>
   </section>
 
   <!-- award -->
@@ -1072,7 +1072,6 @@
     clearInterval(restTimer); stopSpeak();
     idx = 10; show("game"); renderLevel();
   }
-  $("rest-skip").addEventListener("click", finishRest);
 
   /* ===== award ===== */
   function awardSpeech(){
@@ -1195,7 +1194,7 @@
   <div class="zg-rest-emoji">👀🌳</div>
   <h1>眼睛休息站</h1>
   <p class="zg-sub">看一看遠方，眨眨眼睛，<br>伸個懶腰再繼續！<br><strong id="zg-restcount">20</strong> 秒</p>
-  <button class="zg-bigbtn" id="zg-restskip" type="button">跳過休息，直接繼續玩</button>
+  <p class="zg-sub">休息倒數結束才能繼續喔 👀</p>
  </section>
 
  <section class="zg-card" id="zg-award" hidden>
@@ -1294,7 +1293,7 @@ function rest(){
  restTimer=setInterval(function(){left--;$("zg-restcount").textContent=Math.max(left,0);
   if(left<=0){clearInterval(restTimer);render();}},1000);
 }
-$("zg-restskip").addEventListener("click",function(){clearInterval(restTimer);render();});
+
 function award(){
  $("zg-progress").style.width="100%";
  $("zg-level").textContent="完成 15 關";
