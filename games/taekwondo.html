@@ -417,7 +417,7 @@ h1{font-size:clamp(40px,9vw,72px);margin:0;line-height:1.12;font-weight:900;colo
       <p class="stageTitle">護眼休息一下</p>
       <p class="sub">抬頭看看遠方，眨眨眼睛，放鬆肩膀～</p>
       <p class="sub" id="restNum">15</p>
-      <button class="bigBtn" id="restBtn">跳過休息，直接繼續！</button>
+      <p class="sub">休息倒數結束才能繼續喔 👀</p>
     </div>
     <div class="overlay" id="pauseOverlay" hidden>
       <p class="stageTitle">⏸️ 暫停一下</p>
@@ -1274,15 +1274,13 @@ function finishStage(reached){
   },1700);
 }
 function restThen(next){
-  setMusicVol(0.18);startMusic();show("restOverlay",true);show("restBtn",true);
+  setMusicVol(0.18);startMusic();show("restOverlay",true);
   speak("護眼休息一下，抬頭看看遠方，眨眨眼睛。");
   var left=15;$("restNum").textContent=left+" 秒";
   var iv=setInterval(function(){
     left--;$("restNum").textContent=Math.max(0,left)+" 秒";
-    if(left<=5)show("restBtn",true);
     if(left<=0){clearInterval(iv);show("restOverlay",false);next();}
   },1000);
-  $("restBtn").onclick=function(){clearInterval(iv);show("restOverlay",false);next();};
 }
 function showCertificate(){
   setMusicVol(0.35);startMusic();fanfare();
