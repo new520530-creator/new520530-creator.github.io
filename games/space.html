@@ -418,7 +418,7 @@ h1{
       <div class="rest-bar"><i id="restBar"></i></div>
       <p id="restMsg">吸氣……吐氣……眼睛放鬆了嗎？</p>
       <button class="big-start" id="restDoneBtn" type="button" style="display:none">⭐ 休息好了，繼續探險</button>
-      <div><button class="big-start" id="restSkipBtn" type="button" style="margin-top:18px">跳過休息，直接繼續探險 ➜</button></div>
+      <p id="restNote">休息倒數結束才能繼續喔 👀</p>
     </div>
   </main>
 
@@ -864,7 +864,6 @@ function startRest() {
   $("restCount").textContent = remain;
   $("restBar").style.width = "100%";
   $("restDoneBtn").style.display = "none";
-  $("restSkipBtn").style.display = "inline-block";
   $("restMsg").textContent = "吸氣……吐氣……眼睛放鬆了嗎？";
   stopRest();
   restTimer = setInterval(function () {
@@ -875,7 +874,6 @@ function startRest() {
       $("restBar").style.width = "0%";
       $("restMsg").textContent = "休息完成，眼睛亮晶晶！";
       $("restDoneBtn").style.display = "flex";
-      $("restSkipBtn").style.display = "none";
       return;
     }
     $("restCount").textContent = remain;
@@ -890,7 +888,6 @@ function leaveRest() {
   else { renderMap(); show("screen-map"); }
 }
 $("restDoneBtn").addEventListener("click", leaveRest);
-$("restSkipBtn").addEventListener("click", leaveRest);
 
 /* 初始化 */
 $("certStars").textContent = new Array(31).join("⭐"); /* 正好 30 顆星星 */
